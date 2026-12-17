@@ -1,0 +1,75 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DisclaimerNotice from '../components/DisclaimerNotice.astro';
+import { SITE, href } from '../lib/site';
+---
+
+<BaseLayout
+  title="Disclaimer"
+  description="Wizard101 Guides is an unofficial fan site. Read the full affiliation and rights statement."
+>
+  <section class="page-header">
+    <div class="container narrow-container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href={href('/')}>Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Disclaimer</span>
+      </nav>
+      <p class="eyebrow">Important information</p>
+      <h1>Disclaimer &amp; rights</h1>
+      <p class="page-lead">
+        Wizard101 Guides is a community project. We want to be clear about who we are and who owns the game.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-tight-top">
+    <div class="container narrow-container">
+      <DisclaimerNotice showLink={false} />
+
+      <div class="prose policy">
+        <h2>An unofficial fan site</h2>
+        <p>
+          Wizard101 Guides is run by fans. It is not connected to KingsIsle Entertainment. Nothing on this site should be read as approval, sponsorship, or official information from KingsIsle Entertainment or the makers of Wizard101.
+        </p>
+        <p>
+          The site is maintained by volunteers. We do not speak for KingsIsle Entertainment, and we cannot help with account, billing, or game support questions.
+        </p>
+
+        <h2>Game names and assets</h2>
+        <p>
+          We do not claim ownership of Wizard101, its name, logos, artwork, characters, music, or any other game assets. Those belong to KingsIsle Entertainment and their respective rights owners. All rights are reserved by those owners.
+        </p>
+        <p>
+          This site uses the Wizard101 name only to describe the game that the guides are about. The site design, icons, and layout are original and do not use official game artwork.
+        </p>
+
+        <h2>What contributors can share</h2>
+        <p>
+          Contributors must follow the rules on the <a href={href('/contribute/')}>Contribute page</a>. Guides that break those rules may be edited, hidden, or removed.
+        </p>
+        <p>
+          Guides are written by community members. Contributors must not upload game artwork, screenshots, logos, music, or other material they do not own or have permission to share. A guide should explain the game in the contributor's own words.
+        </p>
+        <p>
+          When you submit a guide, you confirm that the writing is yours and that you have the right to share it. Do not copy text from another guide, website, or source without credit and permission.
+        </p>
+
+        <h2>Accuracy and availability</h2>
+        <p>
+          Guides are posted by community members. We do not check every fact, so a guide may contain mistakes or may not be up to date after a game update. Wizard101 changes over time, and a guide that was correct when it was published may become outdated later. Guides are provided for general help and are not a promise that a strategy will work for every player or every battle. Always check important details in the game before you rely on them.
+        </p>
+        <p>
+          This site is a static website hosted on GitHub Pages. We may edit, move, or remove a guide at any time, including when a guide is outdated or when a rights concern is raised.
+        </p>
+
+        <h2>Rights concerns</h2>
+        <p>
+          If you own the rights to material on this site and want it corrected or removed, please open an issue in the
+          <a href={SITE.issuesUrl} target="_blank" rel="noopener noreferrer">GitHub repository <span aria-hidden="true">↗</span></a>.
+          Include the page address and the material you are asking about. We will review the request and make changes when needed.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,86 @@
+# Text that the pull request check treats as inappropriate.
+# Format: category|word or phrase
+# Categories: profanity, hate, sexual, threat, spam
+# The check allows repeated letters (for example "fuuuck") and common leet
+# spellings (0, 1, 3, 4, 5, 7, @, $). Keep one term per line.
+# Only add clear, high-confidence terms. Avoid short or mild words and broad
+# phrases that can appear in normal game guides (for example "kill you",
+# "shoot up", "ass", "dick", or "piss").
+# Maintainers can add or remove terms here in a normal pull request.
+
+# Profanity and strong insults
+profanity|fuck
+profanity|fucking
+profanity|fucked
+profanity|fucker
+profanity|fuckers
+profanity|motherfucker
+profanity|motherfuckers
+profanity|shit
+profanity|shitty
+profanity|bullshit
+profanity|bitch
+profanity|bitches
+profanity|asshole
+profanity|assholes
+profanity|dumbass
+profanity|dumbasses
+profanity|cunt
+profanity|cunts
+profanity|whore
+profanity|whores
+profanity|slut
+profanity|sluts
+
+# Hate speech and slurs
+hate|nigger
+hate|niggers
+hate|nigga
+hate|niggas
+hate|faggot
+hate|faggots
+hate|tranny
+hate|trannies
+hate|kike
+hate|kikes
+hate|spic
+hate|spics
+hate|wetback
+hate|wetbacks
+hate|retard
+hate|retards
+hate|retarded
+
+# Sexual content
+sexual|porn
+sexual|porno
+sexual|pornography
+sexual|nude
+sexual|nudes
+sexual|nsfw
+sexual|onlyfans
+sexual|rape
+sexual|raped
+sexual|rapist
+sexual|incest
+sexual|hentai
+
+# Threats and encouragement of harm (specific phrases only)
+threat|kill yourself
+threat|kys
+threat|i will kill you
+threat|ill kill you
+threat|hope you die
+threat|shoot up the school
+
+# Doxxing and scam or spam text
+spam|dox
+spam|doxx
+spam|doxxing
+spam|doxing
+spam|free robux
+spam|free crowns generator
+spam|crowns generator
+spam|account generator
+spam|buy followers
+spam|dm me on telegram

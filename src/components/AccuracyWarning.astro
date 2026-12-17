@@ -1,0 +1,40 @@
+---
+import { ACCURACY_WARNING } from '../lib/site';
+
+interface Props {
+  variant?: 'bar' | 'callout';
+}
+
+const { variant = 'bar' } = Astro.props;
+---
+
+{
+  variant === 'bar' ? (
+    <div class="accuracy-bar" role="note" aria-label="Accuracy warning">
+      <div class="container accuracy-bar-inner">
+        <svg class="accuracy-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M12 2.5 22.5 20a1 1 0 0 1-.87 1.5H2.37A1 1 0 0 1 1.5 20L12 2.5Z"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linejoin="round"
+          />
+          <path d="M12 9v5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          <circle cx="12" cy="17.3" r="1.15" fill="currentColor" />
+        </svg>
+        <p>
+          <strong>Community content:</strong> {ACCURACY_WARNING}
+        </p>
+      </div>
+    </div>
+  ) : (
+    <aside class="accuracy-callout" role="note" aria-label="Accuracy warning">
+      <div class="accuracy-callout-icon" aria-hidden="true">!</div>
+      <div>
+        <p class="accuracy-callout-title">May be out of date</p>
+        <p class="accuracy-callout-text">{ACCURACY_WARNING}</p>
+      </div>
+    </aside>
+  )
+}

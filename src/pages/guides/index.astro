@@ -1,0 +1,194 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GuideCard from '../../components/GuideCard.astro';
+import { getCategories, getSortedGuides } from '../../lib/guides';
+import { href } from '../../lib/site';
+
+const guides = await getSortedGuides();
+const categories = getCategories(guides);
+---
+
+<BaseLayout
+  title="All guides"
+  description="Browse every community-written Wizard101 guide by topic, or search by keyword and author."
+>
+  <section class="page-header">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href={href('/')}>Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Guides</span>
+      </nav>
+      <p class="eyebrow">The library</p>
+      <h1>All guides</h1>
+      <p class="page-lead">
+        Find a guide by keyword or topic. Every guide here was written by a player and added through a pull request.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-tight-top">
+    <div class="container">
+      {guides.length === 0 ? (
+        <div class="empty-state">
+          <p class="empty-icon" aria-hidden="true">✦</p>
+          <h2>No guides yet</h2>
+          <p>Guides are written by players and added through pull requests. Be the first to share one.</p>
+          <a class="btn btn-primary" href={href('/contribute/')}>
+            Submit a guide <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      ) : (
+        <>
+      <div class="filter-panel">
+        <form class="guide-search" data-guide-search role="search">
+          <label class="sr-only" for="guide-search-input">Search guides</label>
+          <div class="search-shell">
+            <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"></circle>
+              <path d="m15.5 15.5 4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+            </svg>
+            <input
+              id="guide-search-input"
+              type="search"
+              name="q"
+              placeholder="Search by title, topic, or author"
+              autocomplete="off"
+              data-search-input
+            />
+            <button class="btn btn-primary search-submit" type="submit">Search</button>
+          </div>
+        </form>
+
+        <div class="filter-meta">
+          <div class="filter-pills" role="group" aria-label="Filter by category">
+            <button class="filter-pill" type="button" data-category-filter="All" aria-pressed="true">
+              All guides <span>{guides.length}</span>
+            </button>
+            {categories.map((category) => (
+              <button
+                class="filter-pill"
+                type="button"
+                data-category-filter={category.name}
+                aria-pressed="false"
+              >
+                {category.name} <span>{category.count}</span>
+              </button>
+            ))}
+          </div>
+          <p class="result-count" data-result-count aria-live="polite">
+            {guides.length} guides
+          </p>
+        </div>
+      </div>
+
+      <div class="guide-grid" data-guide-grid>
+        {guides.map((guide) => <GuideCard guide={guide} />)}
+      </div>
+
+      <div class="empty-state" data-empty-state hidden>
+        <p class="empty-icon" aria-hidden="true">✦</p>
+        <h2>No guides found</h2>
+        <p>Try a different search or clear the topic filter.</p>
+        <button class="btn btn-secondary" type="button" data-clear-filters>
+          Clear search and filters
+        </button>
+      </div>
+        </>
+      )}
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-guide-search]');
+  const input = document.querySelector<HTMLInputElement>('[data-search-input]');
+  const grid = document.querySelector<HTMLElement>('[data-guide-grid]');
+  const resultCount = document.querySelector<HTMLElement>('[data-result-count]');
+  const emptyState = document.querySelector<HTMLElement>('[data-empty-state]');
+  const clearButton = document.querySelector<HTMLButtonElement>('[data-clear-filters]');
+
+  if (form && input && grid) {
+    const cards = Array.from(
+      document.querySelectorAll<HTMLElement>('[data-guide-card]'),
+    );
+    const buttons = Array.from(
+      document.querySelectorAll<HTMLButtonElement>('[data-category-filter]'),
+    );
+
+    const params = new URLSearchParams(window.location.search);
+    const requestedCategory = params.get('category');
+    let activeCategory =
+      requestedCategory &&
+      buttons.some((button) => button.dataset.categoryFilter === requestedCategory)
+        ? requestedCategory
+        : 'All';
+
+    input.value = params.get('q') ?? '';
+
+    const applyFilters = (updateUrl = true) => {
+      const rawTerm = input.value.trim();
+      const term = rawTerm.toLowerCase();
+      let shown = 0;
+
+      for (const card of cards) {
+        const matchesTerm =
+          !term || (card.dataset.search ?? '').includes(term);
+        const matchesCategory =
+          activeCategory === 'All' || card.dataset.category === activeCategory;
+        const visible = matchesTerm && matchesCategory;
+
+        card.hidden = !visible;
+        if (visible) shown += 1;
+      }
+
+      for (const button of buttons) {
+        const isActive = button.dataset.categoryFilter === activeCategory;
+        button.setAttribute('aria-pressed', String(isActive));
+      }
+
+      if (resultCount) {
+        resultCount.textContent = `${shown} ${shown === 1 ? 'guide' : 'guides'}`;
+      }
+
+      if (emptyState) {
+        emptyState.hidden = shown !== 0;
+      }
+
+      grid.hidden = shown === 0;
+
+      if (updateUrl) {
+        const next = new URLSearchParams();
+        if (rawTerm) next.set('q', rawTerm);
+        if (activeCategory !== 'All') next.set('category', activeCategory);
+
+        const query = next.toString();
+        const nextUrl = `${window.location.pathname}${query ? `?${query}` : ''}${window.location.hash}`;
+        window.history.replaceState(null, '', nextUrl);
+      }
+    };
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      applyFilters();
+    });
+
+    input.addEventListener('input', () => applyFilters());
+
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        activeCategory = button.dataset.categoryFilter ?? 'All';
+        applyFilters();
+      });
+    }
+
+    clearButton?.addEventListener('click', () => {
+      activeCategory = 'All';
+      input.value = '';
+      applyFilters();
+      input.focus();
+    });
+
+    applyFilters();
+  }
+</script>

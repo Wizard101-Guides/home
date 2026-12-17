@@ -1,0 +1,37 @@
+---
+import type { Guide } from '../lib/guides';
+import {
+  formatDate,
+  guideHref,
+  guideSearchText,
+  readingTime,
+} from '../lib/guides';
+
+interface Props {
+  guide: Guide;
+}
+
+const { guide } = Astro.props;
+const { title, summary, author, category, publishedAt } = guide.data;
+const link = guideHref(guide);
+const minutes = readingTime(guide.body);
+---
+
+<article
+  class="guide-card"
+  data-guide-card="true"
+  data-category={category}
+  data-search={guideSearchText(guide)}
+>
+  <div class="guide-card-top">
+    <span class="category-badge">{category}</span>
+    <span class="reading-time">{minutes} min read</span>
+  </div>
+  <h3><a href={link}>{title}</a></h3>
+  <p class="guide-card-summary">{summary}</p>
+  <div class="guide-card-meta">
+    <span>By {author}</span>
+    <span class="meta-dot" aria-hidden="true">·</span>
+    <time datetime={publishedAt.toISOString().slice(0, 10)}>{formatDate(publishedAt)}</time>
+  </div>
+</article>

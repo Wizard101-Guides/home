@@ -1,0 +1,39 @@
+name: Set up GitHub Pages
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  actions: write
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Enable GitHub Pages with GitHub Actions as the source
+        env:
+          GH_TOKEN: ${{ secrets.PAGES_TOKEN || secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          if gh api "repos/${GITHUB_REPOSITORY}/pages" >/dev/null 2>&1; then
+            echo "GitHub Pages is already enabled."
+          else
+            if gh api --method POST "repos/${GITHUB_REPOSITORY}/pages" -f build_type=workflow >/dev/null; then
+              echo "GitHub Pages is now enabled with GitHub Actions as the source."
+            else
+              echo "::error::Could not enable GitHub Pages. Add a repository secret named PAGES_TOKEN (a personal access token with the repo scope or Pages write access), or set Settings > Pages > Build and deployment > Source to GitHub Actions."
+              exit 1
+            fi
+          fi
+
+      - name: Start the deploy workflow
+        env:
+          GH_TOKEN: ${{ secrets.PAGES_TOKEN || secrets.GITHUB_TOKEN }}
+        run: |
+          if gh workflow run deploy.yml --ref "${GITHUB_REF_NAME}"; then
+            echo "Started the Deploy to GitHub Pages workflow."
+          else
+            echo "::warning::GitHub Pages is ready, but the deploy workflow could not be started. Run Deploy to GitHub Pages from the Actions tab."
+          fi

@@ -1,0 +1,290 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, href } from '../lib/site';
+import guideTemplate from '../../docs/guide-template.md?raw';
+---
+
+<BaseLayout
+  title="Contribute a guide"
+  description="Learn how to share a Wizard101 guide through a pull request, including the required fields and the ready-to-copy template."
+>
+  <section class="page-header">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href={href('/')}>Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Contribute</span>
+      </nav>
+      <p class="eyebrow">Share what you know</p>
+      <h1>Contribute a guide</h1>
+      <p class="page-lead">
+        Every guide on this site starts as one Markdown file and one pull request. You do not need to touch the site code.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-tight-top">
+    <div class="container contribute-layout">
+      <div class="contribute-main">
+        <section aria-labelledby="how-it-works">
+          <p class="section-kicker">Four simple steps</p>
+          <h2 id="how-it-works">How it works</h2>
+
+          <ol class="step-list">
+            <li class="step-card">
+              <span class="step-number" aria-hidden="true">1</span>
+              <div>
+                <h3>Copy the guide template</h3>
+                <p>
+                  Use the template at the bottom of this page. It has the required fields and a simple structure you can follow.
+                </p>
+              </div>
+            </li>
+            <li class="step-card">
+              <span class="step-number" aria-hidden="true">2</span>
+              <div>
+                <h3>Save one Markdown file</h3>
+                <p>
+                  Put your file in <code>src/content/guides/</code>. Use a lowercase file name with hyphens, such as
+                  <code>my-first-guide.md</code>. The file name becomes the guide address.
+                </p>
+              </div>
+            </li>
+            <li class="step-card">
+              <span class="step-number" aria-hidden="true">3</span>
+              <div>
+                <h3>Write your guide and check it</h3>
+                <p>
+                  Fill in the fields, replace the template sections, and run <code>npm run build</code> if you work on the site locally.
+                  The build catches missing fields and formatting errors.
+                </p>
+              </div>
+            </li>
+            <li class="step-card">
+              <span class="step-number" aria-hidden="true">4</span>
+              <div>
+                <h3>Open a pull request</h3>
+                <p>
+                  Commit the file to a new branch and open a pull request against <code>main</code>. A build check runs automatically.
+                  A maintainer reviews the guide, and merging it publishes the guide.
+                </p>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <section class="contribute-section" aria-labelledby="rules">
+          <p class="section-kicker">Rules</p>
+          <h2 id="rules">What you cannot post</h2>
+          <p>
+            Every guide must follow these rules. A pull request that breaks a rule will be closed. A published guide that breaks a rule may be edited or removed.
+          </p>
+
+          <ul class="rules-list">
+            <li>Do not post text, guides, or images copied from another website, book, or creator without credit and permission. Write the guide in your own words.</li>
+            <li>Do not post game logos, screenshots, artwork, music, videos, or other assets you do not own or have permission to share.</li>
+            <li>Do not post cheats, hacks, exploits, scams, phishing links, malware, or links to them.</li>
+            <li>Do not post private information about yourself or anyone else, such as real names, addresses, emails, phone numbers, or account details.</li>
+            <li>Do not post hate speech, harassment, threats, bullying, sexual content, or anything that targets or harms other players.</li>
+            <li>Do not post ads, referral links, paid services, account sales or trades, or spam.</li>
+            <li>Do not post scripts, embedded HTML, tracking links, or anything that asks readers for a password or payment.</li>
+            <li>Do not claim that this site or a guide is official, approved, or endorsed by KingsIsle Entertainment or Wizard101.</li>
+            <li>Do not post advice that encourages breaking the game rules or the law.</li>
+            <li>Do not post deliberately misleading content, guesses presented as facts, or content that is unrelated to Wizard101.</li>
+          </ul>
+
+          <p class="rules-note">
+            <strong>Keep guides current.</strong> Guides written by players may not be accurate or up to date. Test your advice for the current game, do not present guesses as facts, and add an <code>updatedAt</code> date when you make a large revision.
+          </p>
+        </section>
+
+        <section class="contribute-section" aria-labelledby="guide-fields">
+          <p class="section-kicker">Front matter</p>
+          <h2 id="guide-fields">Guide fields</h2>
+          <p>
+            These fields sit at the top of each guide between two lines of three hyphens. The site checks them when it builds.
+          </p>
+
+          <div class="table-wrap">
+            <table class="fields-table">
+              <thead>
+                <tr>
+                  <th scope="col">Field</th>
+                  <th scope="col">Required</th>
+                  <th scope="col">What to write</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>title</code></td>
+                  <td><span class="required-tag">Yes</span></td>
+                  <td>3 to 100 characters. The site shows this as the page title.</td>
+                </tr>
+                <tr>
+                  <td><code>summary</code></td>
+                  <td><span class="required-tag">Yes</span></td>
+                  <td>1 or 2 sentences, 20 to 240 characters. Explain what the guide helps with.</td>
+                </tr>
+                <tr>
+                  <td><code>author</code></td>
+                  <td><span class="required-tag">Yes</span></td>
+                  <td>Your name or GitHub username. Use the name you want shown on the guide.</td>
+                </tr>
+                <tr>
+                  <td><code>category</code></td>
+                  <td><span class="required-tag">Yes</span></td>
+                  <td>2 to 40 characters. Use an existing topic when you can, such as Getting Started, Deck Building, or Group Play.</td>
+                </tr>
+                <tr>
+                  <td><code>publishedAt</code></td>
+                  <td><span class="required-tag">Yes</span></td>
+                  <td>The date you submit the guide, in <code>YYYY-MM-DD</code> format.</td>
+                </tr>
+                <tr>
+                  <td><code>updatedAt</code></td>
+                  <td><span class="optional-tag">No</span></td>
+                  <td>The date of a large revision, in <code>YYYY-MM-DD</code> format.</td>
+                </tr>
+                <tr>
+                  <td><code>tags</code></td>
+                  <td><span class="optional-tag">No</span></td>
+                  <td>Up to 8 short labels. They help readers search for the guide.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="field-note">
+            Do not add a Markdown <code># Heading</code> at the top of the guide body. The site already shows the title from the
+            <code>title</code> field. Start the body with a short paragraph, then use <code>##</code> headings for sections.
+          </p>
+        </section>
+
+        <section class="contribute-section" aria-labelledby="before-you-submit">
+          <p class="section-kicker">A quick check</p>
+          <h2 id="before-you-submit">Before you submit</h2>
+          <ul class="check-list">
+            <li>Write your own guide. Do not copy text from another guide or website.</li>
+            <li>Keep game facts accurate for the current game. Test advice when you can.</li>
+            <li>Do not upload logos, screenshots, artwork, music, or other game assets you do not own or have permission to share.</li>
+            <li>Use plain Markdown. Do not add scripts, embedded HTML, or tracking links.</li>
+            <li>Explain the steps so a new player can follow them.</li>
+            <li>Send one guide per pull request when you can. It makes review easier.</li>
+            <li>Check the rules above. If you are unsure about a topic or a link, ask in Issues or on Discord first.</li>
+          </ul>
+        </section>
+
+        <section class="contribute-section" aria-labelledby="template-heading">
+          <p class="section-kicker">Starting point</p>
+          <h2 id="template-heading">Copy the guide template</h2>
+          <p>
+            Replace every example value before you submit. You can also edit
+            <a href={`${SITE.repo}/blob/main/docs/guide-template.md`} target="_blank" rel="noopener noreferrer">
+              the template on GitHub <span aria-hidden="true">↗</span>
+            </a>.
+          </p>
+
+          <div class="template-panel">
+            <div class="template-head">
+              <div>
+                <p class="template-label">Markdown template</p>
+                <h3>docs/guide-template.md</h3>
+              </div>
+              <button class="btn btn-secondary btn-small" type="button" data-copy-template>
+                Copy template
+              </button>
+            </div>
+            <pre class="code-block" tabindex="0"><code id="guide-template">{guideTemplate}</code></pre>
+            <p class="copy-status" data-copy-status aria-live="polite"></p>
+          </div>
+        </section>
+      </div>
+
+      <aside class="contribute-aside" aria-label="Contribution shortcuts">
+        <div class="side-panel">
+          <p class="side-kicker">Shortcuts</p>
+          <h2>Ready to write?</h2>
+          <p>Open a new file in the repository, paste the template, and start writing. GitHub will ask you to create a branch and a pull request when you save.</p>
+          <a
+            class="btn btn-primary btn-block"
+            href={SITE.newGuideUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Open a new guide file <span aria-hidden="true">↗</span>
+          </a>
+
+          <ul class="side-links">
+            <li>
+              <a href={`${SITE.repo}/blob/main/CONTRIBUTING.md`} target="_blank" rel="noopener noreferrer">
+                Contribution guide <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li>
+              <a href={`${SITE.repo}/blob/main/docs/guide-template.md`} target="_blank" rel="noopener noreferrer">
+                Guide template on GitHub <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li>
+              <a href={SITE.issuesUrl} target="_blank" rel="noopener noreferrer">
+                Ask a question in Issues <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li>
+              <a
+                class="side-discord"
+                href={SITE.discordUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    fill="currentColor"
+                    d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.028C.533 9.046-.32 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .079.009c.12.099.246.198.373.292a.077.077 0 0 1-.007.128 12.3 12.3 0 0 1-1.873.891.077.077 0 0 0-.04.107c.36.698.772 1.363 1.225 1.993a.076.076 0 0 0 .084.029 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.055c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.029ZM8.02 15.331c-1.182 0-2.157-1.086-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.211 0 2.176 1.095 2.157 2.419 0 1.333-.955 2.419-2.157 2.419Zm7.975 0c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.211 0 2.176 1.095 2.157 2.419 0 1.333-.946 2.419-2.157 2.419Z"
+                  />
+                </svg>
+                Join our Discord <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+          </ul>
+
+          <div class="side-note">
+            <p>
+              <strong>Keep it yours.</strong> Do not add game logos, screenshots, or artwork you do not own. Read the
+              <a href={href('/disclaimer/')}>disclaimer and rights notice</a>.
+            </p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const copyButton = document.querySelector<HTMLButtonElement>('[data-copy-template]');
+  const template = document.querySelector<HTMLElement>('#guide-template');
+  const status = document.querySelector<HTMLElement>('[data-copy-status]');
+
+  if (copyButton && template) {
+    const originalLabel = copyButton.textContent ?? 'Copy template';
+
+    copyButton.addEventListener('click', async () => {
+      const text = template.textContent ?? '';
+
+      try {
+        await navigator.clipboard.writeText(text);
+        copyButton.textContent = 'Copied!';
+        if (status) status.textContent = 'Template copied to your clipboard.';
+
+        window.setTimeout(() => {
+          copyButton.textContent = originalLabel;
+          if (status) status.textContent = '';
+        }, 2500);
+      } catch {
+        if (status) {
+          status.textContent =
+            'Copy failed. Select the template text and copy it manually.';
+        }
+      }
+    });
+  }
+</script>

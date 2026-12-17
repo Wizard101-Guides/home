@@ -1,0 +1,124 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DisclaimerNotice from '../../components/DisclaimerNotice.astro';
+import AccuracyWarning from '../../components/AccuracyWarning.astro';
+import {
+  formatDate,
+  getSortedGuides,
+  readingTime,
+  type Guide,
+} from '../../lib/guides';
+import { href } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const guides = await getSortedGuides();
+
+  return guides.map((guide) => ({
+    params: { slug: guide.id },
+    props: { guide },
+  }));
+}
+
+interface Props {
+  guide: Guide;
+}
+
+const { guide } = Astro.props;
+const { Content, headings } = await render(guide);
+const { title, summary, author, category, publishedAt, updatedAt, tags } =
+  guide.data;
+
+const toc = headings.filter(
+  (heading) => heading.depth === 2 || heading.depth === 3,
+);
+const minutes = readingTime(guide.body);
+---
+
+<BaseLayout title={title} description={summary}>
+  <article class="guide-page">
+    <header class="page-header guide-header">
+      <div class="container narrow-container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href={href('/')}>Home</a>
+          <span aria-hidden="true">/</span>
+          <a href={href('/guides/')}>Guides</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">{title}</span>
+        </nav>
+
+        <div class="guide-header-top">
+          <a
+            class="category-badge"
+            href={`${href('/guides/')}?category=${encodeURIComponent(category)}`}
+          >
+            {category}
+          </a>
+          <span class="reading-time">{minutes} min read</span>
+        </div>
+
+        <h1>{title}</h1>
+        <p class="guide-summary">{summary}</p>
+
+        <div class="guide-byline">
+          <span class="byline-item">
+            <span class="byline-label">Written by</span> {author}
+          </span>
+          <span class="byline-item">
+            <span class="byline-label">Published</span>
+            <time datetime={publishedAt.toISOString().slice(0, 10)}>
+              {formatDate(publishedAt)}
+            </time>
+          </span>
+          {updatedAt && (
+            <span class="byline-item">
+              <span class="byline-label">Updated</span>
+              <time datetime={updatedAt.toISOString().slice(0, 10)}>
+                {formatDate(updatedAt)}
+              </time>
+            </span>
+          )}
+        </div>
+
+        {tags.length > 0 && (
+          <ul class="tag-list" aria-label="Guide tags">
+            {tags.map((tag) => <li>#{tag}</li>)}
+          </ul>
+        )}
+      </div>
+    </header>
+
+    <div class="container narrow-container guide-notice">
+      <DisclaimerNotice compact />
+      <AccuracyWarning variant="callout" />
+    </div>
+
+    <div class="container guide-layout-wrap">
+      <div class="guide-layout">
+        <aside class="guide-sidebar">
+          <div class="sidebar-sticky">
+            {toc.length > 0 && (
+              <nav class="toc" aria-label="On this page">
+                <p class="toc-title">On this page</p>
+                <ol>
+                  {toc.map((heading) => (
+                    <li class:list={['toc-item', { 'toc-sub': heading.depth === 3 }]}>
+                      <a href={`#${heading.slug}`}>{heading.text}</a>
+                    </li>
+                  ))}
+                </ol>
+              </nav>
+            )}
+            <a class="back-link" href={href('/guides/')}>
+              <span aria-hidden="true">←</span> All guides
+            </a>
+          </div>
+        </aside>
+
+        <div class="prose guide-body">
+          <Content />
+        </div>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

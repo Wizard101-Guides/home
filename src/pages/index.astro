@@ -1,0 +1,202 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DisclaimerNotice from '../components/DisclaimerNotice.astro';
+import GuideCard from '../components/GuideCard.astro';
+import { getCategories, getSortedGuides } from '../lib/guides';
+import { SITE, href } from '../lib/site';
+
+const guides = await getSortedGuides();
+const categories = getCategories(guides);
+const latestGuides = guides.slice(0, 3);
+---
+
+<BaseLayout title={SITE.name} description={SITE.description}>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">
+          <span class="eyebrow-star" aria-hidden="true">✦</span>
+          Community-written Wizard101 guides
+        </p>
+        <h1>Fan-made guides for <em>the Spiral.</em></h1>
+        <p class="hero-lead">
+          Tips, checklists, and practical advice from fellow players. Read a guide, then share one of your own through a pull request.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href={href('/guides/')}>
+            Browse guides <span aria-hidden="true">→</span>
+          </a>
+          <a class="btn btn-secondary" href={href('/contribute/')}>Share a guide</a>
+        </div>
+        <form class="hero-search" action={href('/guides/')} method="get" role="search">
+          <label class="sr-only" for="home-guide-search">Search guides</label>
+          <div class="search-shell">
+            <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"></circle>
+              <path d="m15.5 15.5 4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+            </svg>
+            <input
+              id="home-guide-search"
+              type="search"
+              name="q"
+              placeholder="Search guides, topics, or authors"
+              autocomplete="off"
+            />
+            <button class="btn btn-primary search-submit" type="submit">Search</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="hero-visual">
+        <svg class="hero-spark spark-one" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 0c.8 7.2 4.8 11.2 12 12-7.2.8-11.2 4.8-12 12-.8-7.2-4.8-11.2-12-12C7.2 11.2 11.2 7.2 12 0Z" fill="currentColor"></path>
+        </svg>
+        <svg class="hero-spark spark-two" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 0c.8 7.2 4.8 11.2 12 12-7.2.8-11.2 4.8-12 12-.8-7.2-4.8-11.2-12-12C7.2 11.2 11.2 7.2 12 0Z" fill="currentColor"></path>
+        </svg>
+        <svg class="hero-spark spark-three" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 0c.8 7.2 4.8 11.2 12 12-7.2.8-11.2 4.8-12 12-.8-7.2-4.8-11.2-12-12C7.2 11.2 11.2 7.2 12 0Z" fill="currentColor"></path>
+        </svg>
+
+        <div class="tome-card">
+          <div class="tome-spine" aria-hidden="true"></div>
+          <div class="tome-head">
+            <div>
+              <p class="tome-kicker">The Spiral field guide</p>
+              <p class="tome-title">What will you learn today?</p>
+            </div>
+            <svg class="tome-star" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 1c.9 6.5 4.5 10.1 11 11-6.5.9-10.1 4.5-11 11-.9-6.5-4.5-10.1-11-11 6.5-.9 10.1-4.5 11-11Z" fill="currentColor"></path>
+            </svg>
+          </div>
+          <div class="tome-list">
+            {categories.length > 0 ? (
+              categories.slice(0, 4).map((category, index) => (
+                <a
+                  class="tome-row"
+                  href={`${href('/guides/')}?category=${encodeURIComponent(category.name)}`}
+                >
+                  <span class="tome-index">{String(index + 1).padStart(2, '0')}</span>
+                  <span class="tome-row-name">{category.name}</span>
+                  <span class="tome-row-count">
+                    {category.count} {category.count === 1 ? 'guide' : 'guides'}
+                  </span>
+                  <span class="tome-arrow" aria-hidden="true">→</span>
+                </a>
+              ))
+            ) : (
+              <p class="tome-empty">No guides yet. Be the first to share one through a pull request.</p>
+            )}
+          </div>
+          <div class="tome-foot">
+            <span class="tome-status-dot" aria-hidden="true"></span>
+            Built by the community
+          </div>
+        </div>
+
+        <div class="floating-badge" aria-hidden="true">
+          <span class="floating-badge-star">✦</span>
+          <span>Fan-made &amp; community-run</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="notice-section" aria-label="Site disclaimer">
+    <div class="container">
+      <DisclaimerNotice />
+    </div>
+  </section>
+
+  {categories.length > 0 && (
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Find your path</p>
+            <h2>Browse by topic</h2>
+          </div>
+          <a class="text-link" href={href('/guides/')}>
+            View all guides <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <div class="category-grid">
+          {categories.map((category, index) => (
+            <a
+              class="category-card"
+              href={`${href('/guides/')}?category=${encodeURIComponent(category.name)}`}
+            >
+              <div class="category-card-top">
+                <span class="category-index">{String(index + 1).padStart(2, '0')}</span>
+                <span class="category-arrow" aria-hidden="true">↗</span>
+              </div>
+              <h3>{category.name}</h3>
+              <p>{category.count} {category.count === 1 ? 'guide' : 'guides'} in this topic</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section section-latest">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">Fresh from the community</p>
+          <h2>Newest guides</h2>
+        </div>
+        <a class="text-link" href={href('/contribute/')}>
+          Add your own <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      {latestGuides.length > 0 ? (
+        <div class="guide-grid">
+          {latestGuides.map((guide) => <GuideCard guide={guide} />)}
+        </div>
+      ) : (
+        <div class="empty-state">
+          <p class="empty-icon" aria-hidden="true">✦</p>
+          <h2>No guides yet</h2>
+          <p>Be the first to share a guide with the community. Write one Markdown file and open a pull request.</p>
+          <a class="btn btn-primary" href={href('/contribute/')}>
+            Submit a guide <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="section section-cta">
+    <div class="container">
+      <div class="cta-panel">
+        <svg class="cta-star cta-star-one" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 0c.8 7.2 4.8 11.2 12 12-7.2.8-11.2 4.8-12 12-.8-7.2-4.8-11.2-12-12C7.2 11.2 11.2 7.2 12 0Z" fill="currentColor"></path>
+        </svg>
+        <svg class="cta-star cta-star-two" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 0c.8 7.2 4.8 11.2 12 12-7.2.8-11.2 4.8-12 12-.8-7.2-4.8-11.2-12-12C7.2 11.2 11.2 7.2 12 0Z" fill="currentColor"></path>
+        </svg>
+        <div class="cta-copy">
+          <p class="cta-kicker">Your turn</p>
+          <h2>Know a trick that helped you?</h2>
+          <p>
+            Share it with other players. Write one Markdown file, open a pull request, and a build check will review the format for you.
+          </p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-gold" href={href('/contribute/')}>
+            Submit a guide <span aria-hidden="true">→</span>
+          </a>
+          <a class="cta-link" href={SITE.repo} target="_blank" rel="noopener noreferrer">
+            View the repo on GitHub <span aria-hidden="true">↗</span>
+          </a>
+          <a class="cta-link" href={SITE.discordUrl} target="_blank" rel="noopener noreferrer">
+            Join our Discord community <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

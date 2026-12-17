@@ -1,0 +1,32 @@
+---
+import { DISCLAIMER, href } from '../lib/site';
+
+interface Props {
+  compact?: boolean;
+  showLink?: boolean;
+}
+
+const { compact = false, showLink = true } = Astro.props;
+---
+
+<aside
+  class:list={['disclaimer-callout', { compact }]}
+  aria-label="Unofficial fan site disclaimer"
+>
+  <div class="callout-icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24">
+      <path d="M12 2c.7 5.8 4.2 9.3 10 10-5.8.7-9.3 4.2-10 10-.7-5.8-4.2-9.3-10-10 5.8-.7 9.3-4.2 10-10Z" fill="currentColor"></path>
+    </svg>
+  </div>
+  <div class="callout-content">
+    <p class="callout-title">Unofficial fan site</p>
+    <p class="callout-text">{DISCLAIMER}</p>
+    {showLink && (
+      <p class="callout-link">
+        <a href={href('/disclaimer/')}>
+          Read the full disclaimer <span aria-hidden="true">→</span>
+        </a>
+      </p>
+    )}
+  </div>
+</aside>

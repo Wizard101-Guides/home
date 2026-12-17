@@ -1,0 +1,49 @@
+name: Moderate pull requests
+
+on:
+  pull_request_target:
+    types:
+      - opened
+      - synchronize
+      - reopened
+      - edited
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: moderate-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  moderate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out trusted files from the base branch
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          fetch-depth: 0
+
+      - name: Fetch the pull request head without checking it out
+        run: git fetch --no-tags origin "+refs/pull/${{ github.event.pull_request.number }}/head:refs/remotes/origin/pr-head"
+
+      - name: Check pull request text
+        id: check
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_REF: refs/remotes/origin/pr-head
+        run: node scripts/check-pr-text.mjs
+
+      - name: Comment the reason and close the pull request
+        if: steps.check.outputs.blocked == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          gh pr comment "$PR_NUMBER" --body-file moderation-report.md
+          gh pr close "$PR_NUMBER"
+          echo "::error::This pull request was closed because it contains text that breaks the content rules. See the comment on the pull request for details."
+          exit 1
