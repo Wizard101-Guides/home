@@ -16,6 +16,19 @@ const REPORT_PATH = 'moderation-report.md';
 const TEXT_FILE = /\.(md|mdx|txt)$/i;
 const SKIP_FILES = new Set(['scripts/moderation-list.txt']);
 
+// Narrow phrase exceptions for terms that can appear in normal writing.
+// The slurs "chink" and "chinks" are still blocked everywhere else.
+const ALLOWED_PHRASES = [
+  /\bchinks?\s+in\s+(?:(?:the|his|her|its|their|your|my|our)\s+)?(?:own\s+)?armou?r\b/g,
+];
+
+function stripAllowedPhrases(value) {
+  return ALLOWED_PHRASES.reduce(
+    (text, pattern) => text.replace(pattern, ' '),
+    value,
+  );
+}
+
 function escapeRegExp(value) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
@@ -84,7 +97,7 @@ function git(args) {
 
 function scanLines(lines, locationLabel, rules, violations, includeLineNumber = false) {
   for (let index = 0; index < lines.length; index += 1) {
-    const normalized = normalize(lines[index] ?? '');
+    const normalized = stripAllowedPhrases(normalize(lines[index] ?? ''));
     if (!normalized.trim()) continue;
 
     for (const rule of rules) {

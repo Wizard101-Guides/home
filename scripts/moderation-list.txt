@@ -3,9 +3,10 @@
 # Categories: profanity, hate, sexual, threat, spam
 # The check allows repeated letters (for example "fuuuck") and common leet
 # spellings (0, 1, 3, 4, 5, 7, @, $). Keep one term per line.
-# Only add clear, high-confidence terms. Avoid short or mild words and broad
-# phrases that can appear in normal game guides (for example "kill you",
-# "shoot up", "ass", "dick", or "piss").
+# The profanity category blocks all clear profanity and strong insults, because
+# children may read this site. Threat rules use specific phrases only so normal
+# game-guide sentences (for example "the boss can kill you" or "damage will
+# shoot up") are not blocked.
 # Maintainers can add or remove terms here in a normal pull request.
 
 # Profanity and strong insults
@@ -21,8 +22,16 @@ profanity|shitty
 profanity|bullshit
 profanity|bitch
 profanity|bitches
+profanity|ass
+profanity|asses
 profanity|asshole
 profanity|assholes
+profanity|bastard
+profanity|bastards
+profanity|dick
+profanity|dicks
+profanity|cock
+profanity|piss
 profanity|dumbass
 profanity|dumbasses
 profanity|cunt
@@ -50,6 +59,8 @@ hate|wetbacks
 hate|retard
 hate|retards
 hate|retarded
+hate|chink
+hate|chinks
 
 # Sexual content
 sexual|porn
